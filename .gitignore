@@ -1,0 +1,22 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.aps
+
+# Build output
+x64/
+x86/
+Debug/
+Release/
+
+# NuGet packages
+packages/
+
+# Object files
+*.obj
+*.pch
+*.pdb
+*.ilk
+*.exp
+*.lib

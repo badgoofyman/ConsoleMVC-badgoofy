@@ -1,5 +1,18 @@
 # ConsoleMVC PoC
 
+## 구현 순서
+
+| 순번 | POC | 상태 |
+|------|-----|------|
+| **1** | **ConsoleMVC** ← 현재 | 🔨 |
+| 2 | DataPersistence | 대기 |
+| 3 | DataMonitor | 대기 |
+| 4 | DummyDataGenerator | 대기 |
+
+- 이후 POC들이 본 구현을 참고하므로 MVC 구조와 빌드 규칙을 기준으로 잡는다.
+
+---
+
 ## 프로젝트 개요
 
 S-Semi 시료 생산주문관리 시스템의 PoC 1단계.  
@@ -63,6 +76,25 @@ View → Controller → Model
 - [ ] 샘플 데이터 모델 정의 (Model)
 - [ ] 간단한 CRUD 흐름 시연 (등록 / 목록 조회)
 - [ ] gmock 기반 Controller 단위 테스트
+
+---
+
+## 빌드 규칙
+
+- **Debug 빌드 시 단위 테스트 자동 실행**: `main.cpp`의 Debug 조건부 컴파일로 `RUN_ALL_TESTS()` 호출
+- **소스 파일 인코딩**: 모든 `.cpp` / `.h` 파일은 **UTF-8 with BOM** (서명 있는 UTF-8) 저장 — 한글 출력 깨짐 방지
+
+```cpp
+// main.cpp 구조 예시
+int main(int argc, char** argv) {
+#ifdef _DEBUG
+    ::testing::InitGoogleMock(&argc, argv);
+    return RUN_ALL_TESTS();
+#else
+    // 실제 앱 실행
+#endif
+}
+```
 
 ---
 
